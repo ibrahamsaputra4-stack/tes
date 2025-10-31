@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apk Unban WhatsApp Version 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .creator {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ff4444;
+            font-size: 1.1rem;
+        }
+        
+        .phone-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .phone-input {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #d0d0d0;
+        }
+        
+        .country-code {
+            padding: 12px 15px;
+            background-color: #f0f0f0;
+            font-weight: 500;
+            min-width: 70px;
+            color: #333333;
+        }
+        
+        .phone-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            color: #333333;
+        }
+        
+        .phone-input input::placeholder {
+            color: #888;
+        }
+        
+        .phone-input input:focus {
+            background-color: #f9f9f9;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #d0d0d0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: #ff4444;
+        }
+        
+        .option input {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: #ff4444;
+        }
+        
+        .option label {
+            cursor: pointer;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        .btn-unban {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-unban:hover {
+            background: linear-gradient(135deg, #cc0000, #990000);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+        }
+        
+        .btn-unban:disabled {
+            background: #e0e0e0;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .instructions {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid #ff4444;
+            color: #555555;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666666;
+            font-size: 0.8rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .contact {
+            margin-top: 10px;
+            font-weight: 500;
+            color: #ff4444;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .gmail-info {
+            background-color: #f0f0f0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            border: 1px solid #d0d0d0;
+            color: #555555;
+        }
+        
+        .gmail-info strong {
+            color: #ff4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Apk Unban WhatsApp Version 2</h1>
+            <div class="creator">by @hamzmiw</div>
+        </header>
+        
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Masukkan Nomor WhatsApp yang diblokir</div>
+                <div class="phone-input-container">
+                    <div class="phone-input">
+                        <div class="country-code">+62</div>
+                        <input type="tel" id="phone-number" placeholder="81234567890" maxlength="15">
+                    </div>
+                    <div class="error-message" id="phone-error">Nomor WhatsApp tidak valid. Harap masukkan nomor yang benar.</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Pilih Opsi Ban</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="fresh" name="ban-option" value="fresh">
+                        <label for="fresh">Permanent Fresh</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="hard" name="ban-option" value="hard">
+                        <label for="hard">Permanent Hard</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="lumut" name="ban-option" value="lumut">
+                        <label for="lumut">Permanent Lumut</label>
+                    </div>
+                </div>
+                <div class="error-message" id="option-error">Harap pilih salah satu opsi ban.</div>
+            </div>
+            
+            <button class="btn-unban" id="unban-button" disabled>Gas Unban</button>
+            
+            <div class="gmail-info">
+                <strong>Penting:</strong> Saat menekan "Gas Unban", Anda akan langsung diarahkan ke aplikasi Gmail dengan template email yang sudah disiapkan untuk support@support.whatsapp.com
+            </div>
+            
+            <div class="instructions">
+                Jika sudah menekan tombol tersebut diem in selama 1-7 jam. Jika fresh gak jebol banding ulang di hari ke tujuh. Work chat @hamzmiw
+            </div>
+        </div>
+        
+        <footer>
+            <div>© Apk Unban WhatsApp</div>
+            <div class="contact">Kontak: @hamzmiw</div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const unbanButton = document.getElementById('unban-button');
+            const phoneInput = document.getElementById('phone-number');
+            const phoneError = document.getElementById('phone-error');
+            const optionError = document.getElementById('option-error');
+            const options = document.querySelectorAll('input[name="ban-option"]');
+            
+            // Validasi input nomor telepon
+            phoneInput.addEventListener('input', function() {
+                validateForm();
+            });
+            
+            // Validasi saat opsi berubah
+            options.forEach(option => {
+                option.addEventListener('change', function() {
+                    validateForm();
+                });
+            });
+            
+            // Tambahkan event untuk opsi agar bisa diklik area lengkapnya
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const radioInput = this.querySelector('input[type="radio"]');
+                    radioInput.checked = true;
+                    validateForm();
+                });
+            });
+            
+            // Fungsi validasi form
+            function validateForm() {
+                const phoneValue = phoneInput.value.trim();
+                const isPhoneValid = /^[0-9]{9,15}$/.test(phoneValue);
+                const isOptionSelected = Array.from(options).some(option => option.checked);
+                
+                // Validasi nomor telepon
+                if (phoneValue && !isPhoneValid) {
+                    phoneError.style.display = 'block';
+                } else {
+                    phoneError.style.display = 'none';
+                }
+                
+                // Validasi opsi
+                if (!isOptionSelected) {
+                    optionError.style.display = 'block';
+                } else {
+                    optionError.style.display = 'none';
+                }
+                
+                // Aktifkan tombol jika semua valid
+                if (isPhoneValid && isOptionSelected) {
+                    unbanButton.disabled = false;
+                } else {
+                    unbanButton.disabled = true;
+                }
+            }
+            
+            // Fungsi untuk mendapatkan template email berdasarkan opsi
+            function getEmailTemplate(option, phoneNumber) {
+                const templates = {
+                    'lumut': `Halo team meta ai dan dukungan WhatsApp, 
+Perkenalkan saya (Hamz) ingin mengajukan banding atas pemblokiran pada akun WhatsApp saya yang sejak dua bulan lalu, saya mohon untuk anda meninjau kembali akun WhatsApp saya yang terkena blokir secara permanen "Daftarkan Nomor Telepon Baru" mohon bantuan nya. 
+
+Nomor WhatsApp saya yang terkena : +62${phoneNumber}, 
+
+Saya juga membaca artikel tentang pemblokiran pada akun WhatsApp [https://faq.whatsapp.com/465883178708358?locale=id_ID] dapat dilihat dari artikel tersebut akun WhatsApp yang terkena blokir itu akun WhatsApp yang melanggar ketentuan whatsapp dan melakukan spam tetapi saya tidak melakukan spam dan selalu mengikuti ketentuan WhatsApp. 
+
+Mohon kerja sama agar saya dapat kembali menggunakan WhatsApp, saya harap anda dapat membantu memulihkan akun WhatsApp saya secara cepat, saya akan menunggu anda 2 hari saya harap cukup untuk anda meninjau kembali akun WhatsApp saya.`,
+
+                    'fresh': `Здравствуйте, команда Meta Ai и моя служба поддержки WhatsApp (Hamz). Я хотел бы узнать, блокирует ли WhatsApp массово невинных людей. Мой аккаунт WhatsApp был заблокирован без причины.
+
+Мой аккаунт WhatsApp был заблокирован день назад. Я звонил маме, но мой аккаунт внезапно заблокировали. Я был шокирован, когда мне сообщили, что я нарушил условия WhatsApp и был замечен в онлайн-гемблинге.
+
+Мой номер WhatsApp, который был заблокирован навсегда, — +62${phoneNumber}.
+
+Я несколько раз подавал апелляции, но WhatsApp либо не добился результатов, либо мои апелляции были отклонены. Это меня очень расстраивает. Пожалуйста, помогите мне проверить мой аккаунт WhatsApp. Я также прочитал статью о блокировке аккаунтов WhatsApp [https://faq.whatsapp.com/465883178708358?locale=id_ID]. Как видно из статьи, заблокированные аккаунты WhatsApp — это те, которые нарушают условия WhatsApp и рассылают спам, а не используют официальный WhatsApp. Однако я всегда пользуюсь официальным WhatsApp и не рассылаю спам.`,
+
+                    'hard': `Здравствуйте, команда поддержки WhatsApp и команда WhatsApp,
+
+Я являюсь официальным пользователем WhatsApp уже два года. Моя учетная запись WhatsApp была навсегда заблокирована системой WhatsApp, потому что я нарушил условия и положения WhatsApp, но я уверен, что я никогда не нарушал условия и положения WhatsApp.
+
+Мой аккаунт WhatsApp был заблокирован четыре недели назад. Я не доволен этой блокировкой, потому что я использую этот аккаунт WhatsApp для общения с друзьями и семьёй, и в нём содержатся важные данные, которые мне нужно восстановить.
+
+Мой номер WhatsApp заблокирован навсегда [https://wa.me/+62${phoneNumber}].
+
+Я прочитал официальную статью WhatsApp об условиях предоставления услуг WhatsApp [https://www.whatsapp.com/legal/terms-of-service?lang=id_ID], я также прочитал статью о метаданных ИИ [https://faq.whatsapp.com/2257017191175152?locale=id_ID], я также прочитал официальную статью WhatsApp о блокировке учетных записей WhatsApp [https://faq.whatsapp.com/465883178708358?locale=id_ID].
+
+Из статьи мы знаем, что система WhatsApp блокирует аккаунты, нарушающие условия предоставления услуг, включая рассылку спама или массовую рассылку сообщений. Однако у меня возник вопрос: почему мой аккаунт WhatsApp заблокирован, хотя я ничего подобного не делал, не говоря уже о спаме? Почему же он всё равно заблокирован системой WhatsApp? Поэтому я прошу вас восстановить мой аккаунт WhatsApp.
+
+Поэтому я прошу вас передумать, я дождусь завершения процесса восстановления и немедленной обработки моего запроса службой поддержки WhatsApp, пожалуйста, примите это сообщение.
+
+Я подожду завершения процесса 24 часа, надеюсь, все пройдет гладко.
+
+С наилучшими пожевами, 
+[Hamzz]`
+                };
+                
+                return templates[option] || '';
+            }
+            
+            // Fungsi untuk membuka Gmail
+            function openGmail() {
+                const phoneValue = phoneInput.value.trim();
+                let selectedOption = '';
+                
+                options.forEach(option => {
+                    if (option.checked) {
+                        selectedOption = option.value;
+                    }
+                });
+                
+                // Mendapatkan template email berdasarkan opsi
+                const emailBody = getEmailTemplate(selectedOption, phoneValue);
+                
+                // Membuat subject email
+                const subject = `Permohonan Unban WhatsApp - +62${phoneValue} - ${getOptionName(selectedOption)}`;
+                
+                // Encode subject dan body untuk URL
+                const encodedSubject = encodeURIComponent(subject);
+                const encodedBody = encodeURIComponent(emailBody);
+                
+                // Membuat URL Gmail dengan intent untuk membuka aplikasi
+                const gmailUrl = `mailto:support@support.whatsapp.com?subject=${encodedSubject}&body=${encodedBody}`;
+                
+                // Langsung redirect ke Gmail (akan keluar dari web)
+                window.location.href = gmailUrl;
+            }
+            
+            // Proses unban
+            unbanButton.addEventListener('click', function() {
+                // Langsung buka Gmail tanpa delay
+                openGmail();
+            });
+            
+            // Helper function untuk mendapatkan nama opsi
+            function getOptionName(value) {
+                switch(value) {
+                    case 'fresh': return 'Permanent Fresh';
+                    case 'hard': return 'Permanent Hard';
+                    case 'lumut': return 'Permanent Lumut';
+                    default: return '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
